@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../helpers/lamaran_provider.dart';
 import '../model/lamaran.dart';
 import 'beranda.dart';
+import 'main_navigation.dart';
 
 class PertanyaanRekruter extends StatefulWidget {
   final String posisi;
@@ -65,7 +66,9 @@ class _PertanyaanRekruterState extends State<PertanyaanRekruter> {
       Future.delayed(const Duration(seconds: 1), () {
         Navigator.pushAndRemoveUntil(
           context,
-          MaterialPageRoute(builder: (context) => const Beranda()),
+          MaterialPageRoute(
+            builder: (context) => MainNavigation(selectedIndex: 0),
+          ),
           (Route<dynamic> route) => false,
         );
       });

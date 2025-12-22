@@ -5,14 +5,19 @@ import 'lamaran_page.dart';
 import 'profil_page.dart';
 
 class MainNavigation extends StatefulWidget {
-  const MainNavigation({super.key});
+  final int selectedIndex; // <-- Tambahkan parameter
+
+  const MainNavigation({
+    super.key,
+    this.selectedIndex = 0, // <-- Default ke Beranda
+  });
 
   @override
   State<MainNavigation> createState() => _MainNavigationState();
 }
 
 class _MainNavigationState extends State<MainNavigation> {
-  int pageIndex = 0;
+  late int pageIndex;
 
   final List<Widget> pages = [
     Beranda(),
@@ -20,6 +25,14 @@ class _MainNavigationState extends State<MainNavigation> {
     LamaranPage(selectedTab: "applied"),
     ProfilPage(),
   ];
+
+  @override
+  void initState() {
+    super.initState();
+
+    // Gunakan index yang diterima dari halaman lain
+    pageIndex = widget.selectedIndex;
+  }
 
   @override
   Widget build(BuildContext context) {

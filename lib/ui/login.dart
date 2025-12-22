@@ -2,19 +2,25 @@ import 'package:flutter/material.dart';
 import '../service/login_service.dart';
 import '/ui/register_page.dart';
 import '/ui/welcome_page.dart';
-import '../ui/main_navigation.dart'; // ✅ import MainNavigation
+import '../ui/main_navigation.dart';
 
 class Login extends StatefulWidget {
   const Login({Key? key}) : super(key: key);
 
   @override
-  State<Login> createState() => _Login();
+  State<Login> createState() => _LoginState();
 }
 
-class _Login extends State<Login> {
-  final TextEditingController _emailCtrl = TextEditingController();
+class _LoginState extends State<Login> {
+  final TextEditingController _usernameCtrl = TextEditingController();
   final TextEditingController _passwordCtrl = TextEditingController();
   bool _isPasswordVisible = false;
+
+  void showMessage(String msg) {
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(msg)));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -30,6 +36,7 @@ class _Login extends State<Login> {
                 children: [
                   const SizedBox(height: 60),
 
+                  // Logo
                   Center(
                     child: Image.asset(
                       'assets/logo.png',
@@ -46,7 +53,7 @@ class _Login extends State<Login> {
                   ),
                   const SizedBox(height: 30),
 
-                  // Tombol Google
+                  // Google button (dummy)
                   ElevatedButton.icon(
                     onPressed: () {},
                     icon: Image.asset('assets/google.png', height: 20),
@@ -58,14 +65,12 @@ class _Login extends State<Login> {
                       backgroundColor: Colors.white,
                       side: const BorderSide(color: Colors.grey),
                       minimumSize: const Size(double.infinity, 50),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
                     ),
                   ),
 
                   const SizedBox(height: 12),
 
+                  // Facebook button (dummy)
                   ElevatedButton.icon(
                     onPressed: () {},
                     icon: Image.asset('assets/facebook.png', height: 20),
@@ -77,9 +82,6 @@ class _Login extends State<Login> {
                       backgroundColor: Colors.white,
                       side: const BorderSide(color: Colors.grey),
                       minimumSize: const Size(double.infinity, 50),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
                     ),
                   ),
 
@@ -98,8 +100,9 @@ class _Login extends State<Login> {
 
                   const SizedBox(height: 24),
 
+                  // Username
                   TextField(
-                    controller: _emailCtrl,
+                    controller: _usernameCtrl,
                     decoration: InputDecoration(
                       labelText: 'Email or Username',
                       border: OutlineInputBorder(
@@ -110,6 +113,7 @@ class _Login extends State<Login> {
 
                   const SizedBox(height: 16),
 
+                  // Password
                   TextField(
                     controller: _passwordCtrl,
                     obscureText: !_isPasswordVisible,
@@ -133,35 +137,49 @@ class _Login extends State<Login> {
                     ),
                   ),
 
-                  const SizedBox(height: 10),
+                  const SizedBox(height: 20),
 
+                  // LOGIN BUTTON
                   ElevatedButton(
                     onPressed: () async {
-                      String username = _emailCtrl.text;
-                      String password = _passwordCtrl.text;
+                      String username = _usernameCtrl.text.trim();
+                      String password = _passwordCtrl.text.trim();
 
-                      bool success = await LoginService().login(
+                      // Validasi input kosong
+                      if (username.isEmpty || password.isEmpty) {
+                        showMessage("Username dan password harus diisi");
+                        return;
+                      }
+
+                      final result = await LoginService().login(
                         username,
                         password,
                       );
 
-                      if (success) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Login berhasil!')),
-                        );
-
-                        // ⬇️⬇️⬇️ BAGIAN INI SUDAH DIUPDATE SESUAI PERMINTAAN ⬇️⬇️⬇️
-                        Navigator.pushReplacement(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => const MainNavigation(),
-                          ),
-                        );
-                      } else {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Login gagal!')),
-                        );
+                      if (!result.success) {
+                        switch (result.error) {
+                          case "both":
+                            showMessage("Username dan password anda salah");
+                            break;
+                          case "username":
+                            showMessage("Username anda salah");
+                            break;
+                          case "password":
+                            showMessage("Password anda salah");
+                            break;
+                        }
+                        return;
                       }
+
+                      // Berhasil login
+                      showMessage("Login berhasil!");
+
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const MainNavigation(),
+                        ),
+                      );
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.blue,
@@ -178,6 +196,7 @@ class _Login extends State<Login> {
 
                   const SizedBox(height: 20),
 
+                  // Register
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -214,6 +233,7 @@ class _Login extends State<Login> {
               ),
             ),
 
+            // Tombol Back
             Positioned(
               top: 10,
               left: 10,

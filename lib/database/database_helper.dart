@@ -390,7 +390,7 @@ class DatabaseHelper {
     }
   }
 
-  // ===================== POSISI DIINGINKAN =====================
+  // ===================== POSISI DIINGINKAN (LAMA — DIPAKAI PROFIL) =====================
   Future<void> insertOrUpdatePosisiDiinginkan(String namaPosisi) async {
     final db = await database;
 
@@ -443,6 +443,30 @@ class DatabaseHelper {
   Future<void> deletePosisiDiinginkan() async {
     final db = await database;
     await db.delete('posisi_diinginkan');
+  }
+
+  // ===================== POSISI DIINGINKAN (BARU — FULL CRUD) =====================
+
+  // CREATE — tambah banyak posisi
+  Future<int> insertPosisi(String namaPosisi) async {
+    final db = await database;
+    return await db.insert('posisi_diinginkan', {'nama_posisi': namaPosisi});
+  }
+
+  // READ — ambil semua posisi
+  Future<List<Map<String, dynamic>>> getAllPosisi() async {
+    final db = await database;
+    return await db.query('posisi_diinginkan', orderBy: 'id DESC');
+  }
+
+  // DELETE — hapus satu posisi berdasarkan id
+  Future<int> deletePosisi(int id) async {
+    final db = await database;
+    return await db.delete(
+      'posisi_diinginkan',
+      where: 'id = ?',
+      whereArgs: [id],
+    );
   }
 
   // ===================== DATA DIRI =====================

@@ -16,6 +16,7 @@ import '../database/database_helper.dart';
 import 'unggah_dokumen_page.dart';
 import 'ganti_password_page.dart';
 import '../ui/welcome_page.dart';
+import 'developer_profil_page.dart';
 
 class ProfilPage extends StatefulWidget {
   const ProfilPage({Key? key}) : super(key: key);
@@ -298,7 +299,23 @@ class _ProfilPageState extends State<ProfilPage> {
               nama,
               style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
-            Text(userId, style: const TextStyle(color: Colors.blue)),
+            TextButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const DeveloperProfilePage(),
+                  ),
+                );
+              },
+              child: const Text(
+                'Tentang Pembuat Aplikasi',
+                style: TextStyle(
+                  color: Colors.blue,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
 
             const SizedBox(height: 16),
             _buildDataDiriCard(context),
