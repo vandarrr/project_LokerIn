@@ -1,6 +1,6 @@
 # klinik_app
 
-A new Flutter project.
+ini adalah Aplikasi Lowongan Pekerjaan bernama LokerIn
 
 ## Getting Started
 
