@@ -28,7 +28,7 @@ Aplikasi ini dikembangkan menggunakan **Flutter** dan **Dart**, dengan tampilan 
 
 ### Home
 
-![LokerIn Home](<img width="446" height="952" alt="Image" src="https://github.com/user-attachments/assets/546af45a-e5dd-40cd-9f69-290efe59cfe0" />)
+![LokerIn Home](assets/interview.png)
 
 ### Job Vacancy
 
