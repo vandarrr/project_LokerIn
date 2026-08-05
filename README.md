@@ -14,6 +14,7 @@ Aplikasi ini dikembangkan menggunakan **Flutter** dan **Dart**, dengan tampilan 
 * 🏢 **Company Information** — Melihat informasi perusahaan.
 * ❤️ **Favorite Jobs** — Menyimpan lowongan pekerjaan favorit.
 * 👤 **User Profile** — Mengelola informasi profil pengguna.
+* 🎓 Career – Menyediakan berbagai materi dan informasi untuk membantu pengguna mengembangkan kemampuan serta mempersiapkan karier. Fitur ini mencakup Tips Career, Skills, dan Soft Skills, seperti pembelajaran Microsoft Excel, Microsoft Word, PowerPoint, serta materi pengembangan keterampilan lainnya.
 
 ## 🛠️ Built With
 
