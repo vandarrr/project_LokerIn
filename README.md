@@ -1,8 +1,6 @@
-# LokerIn
+# 🚀 LokerIn
 
 <img width="1919" height="1198" alt="Image" src="https://github.com/user-attachments/assets/31411b53-7db9-42d7-a4b8-b837f07d196c" />
-
-# 🚀 LokerIn
 
 **LokerIn** adalah aplikasi mobile pencarian kerja yang dibuat untuk membantu pengguna menemukan informasi lowongan pekerjaan dengan lebih mudah, cepat, dan praktis.
 
