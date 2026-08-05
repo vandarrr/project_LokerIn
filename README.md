@@ -24,20 +24,6 @@ Aplikasi ini dikembangkan menggunakan **Flutter** dan **Dart**, dengan tampilan 
 * Android Studio / Visual Studio Code
 * Git & GitHub
 
-## 📱 Preview
-
-### Home
-
-![LokerIn Home](<img width="446" height="952" alt="Image" src="https://github.com/user-attachments/assets/c976109f-8a09-41a3-be9e-bbf033423f1e" />)
-
-### Job Vacancy
-
-![LokerIn Job Vacancy](assets/screenshots/job-vacancy.png)
-
-### Job Details
-
-![LokerIn Job Details](assets/screenshots/job-details.png)
-
 ## 👨‍💻 Developer
 
 **Rizky Maulana Dzuhy**
