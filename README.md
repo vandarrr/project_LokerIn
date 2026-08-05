@@ -1,8 +1,53 @@
 # LokerIn
 
-ini adalah Projcet Aplikasi Lowongan Pekerjaan bernama LokerIn
-
 <img width="1919" height="1198" alt="Image" src="https://github.com/user-attachments/assets/31411b53-7db9-42d7-a4b8-b837f07d196c" />
+
+# 🚀 LokerIn
+
+**LokerIn** adalah aplikasi mobile pencarian kerja yang dibuat untuk membantu pengguna menemukan informasi lowongan pekerjaan dengan lebih mudah, cepat, dan praktis.
+
+Aplikasi ini dikembangkan menggunakan **Flutter** dan **Dart**, dengan tampilan yang sederhana dan mudah digunakan. LokerIn menyediakan berbagai informasi lowongan kerja, detail pekerjaan, informasi perusahaan, serta fitur yang membantu pengguna menemukan peluang karier yang sesuai.
+
+## ✨ Features
+
+* 🔍 **Job Search** — Mencari lowongan berdasarkan posisi atau kata kunci.
+* 💼 **Job Vacancy** — Melihat berbagai lowongan pekerjaan yang tersedia.
+* 📄 **Job Details** — Melihat detail, deskripsi, dan persyaratan pekerjaan.
+* 🏢 **Company Information** — Melihat informasi perusahaan.
+* ❤️ **Favorite Jobs** — Menyimpan lowongan pekerjaan favorit.
+* 👤 **User Profile** — Mengelola informasi profil pengguna.
+
+## 🛠️ Built With
+
+* Flutter
+* Dart
+* Android Studio / Visual Studio Code
+* Git & GitHub
+
+## 📱 Preview
+
+### Home
+
+![LokerIn Home](assets/screenshots/home.png)
+
+### Job Vacancy
+
+![LokerIn Job Vacancy](assets/screenshots/job-vacancy.png)
+
+### Job Details
+
+![LokerIn Job Details](assets/screenshots/job-details.png)
+
+## 👨‍💻 Developer
+
+**Rizky Maulana Dzuhy**
+
+GitHub: [@vandarrr](https://github.com/vandarrr)
+
+---
+
+⭐ **LokerIn – Find Your Dream Job, Build Your Future.**
+
 
 Tonton Fitur Lengkapnya di Link berikut :
 https://youtu.be/yvxbKVvaC1A
