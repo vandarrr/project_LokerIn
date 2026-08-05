@@ -1,4 +1,4 @@
-# klinik_app
+# LokerIn
 
 ini adalah Aplikasi Lowongan Pekerjaan bernama LokerIn
 
